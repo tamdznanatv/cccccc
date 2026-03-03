@@ -1,0 +1,92 @@
+local CoreGui = game:GetService("CoreGui")
+local TweenService = game:GetService("TweenService")
+
+-- Xóa UI cũ nếu có
+if CoreGui:FindFirstChild("Status_UI") then
+    CoreGui.Status_UI:Destroy()
+end
+
+-- Tạo ScreenGui
+local gui = Instance.new("ScreenGui")
+gui.Name = "Status_UI"
+gui.ResetOnSpawn = false
+gui.Parent = CoreGui
+
+-- Khung chính
+local frame = Instance.new("Frame")
+frame.Size = UDim2.new(0, 420, 0, 70)
+frame.Position = UDim2.new(0.5, 0, 0.07, 0)
+frame.AnchorPoint = Vector2.new(0.5, 0)
+frame.BackgroundColor3 = Color3.fromRGB(255, 105, 180) -- Hồng đậm
+frame.BackgroundTransparency = 0.2
+frame.BorderSizePixel = 3
+frame.BorderColor3 = Color3.fromRGB(255, 140, 200) -- Hồng viền
+frame.Parent = gui
+
+-- Bo góc
+local corner = Instance.new("UICorner")
+corner.CornerRadius = UDim.new(0, 8)
+corner.Parent = frame
+
+-- Viền sáng hồng (UIStroke)
+local stroke = Instance.new("UIStroke")
+stroke.Thickness = 2
+stroke.Color = Color3.fromRGB(255, 160, 220)
+stroke.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
+stroke.Parent = frame
+
+-- Text chính
+local tboyText = Instance.new("TextLabel")
+tboyText.Size = UDim2.new(1, -10, 0.5, 0)
+tboyText.Position = UDim2.new(0.5, 0, 0, 5)
+tboyText.AnchorPoint = Vector2.new(0.5, 0)
+tboyText.BackgroundTransparency = 1
+tboyText.Text = "Gravity Hub - Kaitun"
+tboyText.TextColor3 = Color3.fromRGB(255, 180, 230)
+tboyText.TextSize = 18
+tboyText.Font = Enum.Font.GothamBold
+tboyText.TextXAlignment = Enum.TextXAlignment.Center
+tboyText.TextYAlignment = Enum.TextYAlignment.Center
+tboyText.Parent = frame
+
+-- Text phụ
+local statusText = Instance.new("TextLabel")
+statusText.Size = UDim2.new(1, -10, 0.5, 0)
+statusText.Position = UDim2.new(0.5, 0, 0.5, 0)
+statusText.AnchorPoint = Vector2.new(0.5, 0)
+statusText.BackgroundTransparency = 1
+statusText.Text = "Status : by realtboy"
+statusText.TextColor3 = Color3.fromRGB(255, 180, 230)
+statusText.TextSize = 16
+statusText.Font = Enum.Font.Gotham
+statusText.TextXAlignment = Enum.TextXAlignment.Center
+statusText.TextYAlignment = Enum.TextYAlignment.Center
+statusText.Parent = frame
+
+-- ✨ Hiệu ứng phát sáng hồng
+task.spawn(function()
+    while task.wait() do
+        local tweenOut = TweenService:Create(stroke, TweenInfo.new(1.2, Enum.EasingStyle.Quad, Enum.EasingDirection.Out),
+            {Color = Color3.fromRGB(255, 200, 240)})
+        local tweenIn = TweenService:Create(stroke, TweenInfo.new(1.2, Enum.EasingStyle.Quad, Enum.EasingDirection.Out),
+            {Color = Color3.fromRGB(255, 120, 200)})
+
+        local textOut1 = TweenService:Create(tboyText, TweenInfo.new(1.2), {TextColor3 = Color3.fromRGB(255, 220, 245)})
+        local textIn1 = TweenService:Create(tboyText, TweenInfo.new(1.2), {TextColor3 = Color3.fromRGB(255, 150, 220)})
+
+        local textOut2 = TweenService:Create(statusText, TweenInfo.new(1.2), {TextColor3 = Color3.fromRGB(255, 220, 245)})
+        local textIn2 = TweenService:Create(statusText, TweenInfo.new(1.2), {TextColor3 = Color3.fromRGB(255, 150, 220)})
+
+        -- Sáng
+        tweenOut:Play()
+        textOut1:Play()
+        textOut2:Play()
+        tweenOut.Completed:Wait()
+
+        -- Tối
+        tweenIn:Play()
+        textIn1:Play()
+        textIn2:Play()
+        tweenIn.Completed:Wait()
+    end
+end)
